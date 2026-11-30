@@ -21,6 +21,21 @@ PATH line to `~/.profile` or `~/.bashrc`, and `BASH_ENV` (`bash-env.sh`) makes
 the agent's non-interactive `bash -c` read those files too. Anything that needs
 apt has to be added to the image.
 
+## Session-log upload is off by default
+
+The official dsh profile ships with `@deepseek-ai/dsh-session-log-deepseek`
+enabled: it uploads the full canonical session log alongside every request to
+the official DeepSeek API, including tool outputs and the contents of files the
+agent reads. Anything a session ever saw — `.env` files, tokens, private keys —
+can therefore leave the machine.
+
+This app passes `dsh-session-log-off.patch.yml` to `dsh web` as a `--patch`
+overlay (see `launcher.mjs`), which sets that plugin's `enabled` to `false` by
+default. Because a `--patch` overlay outranks the profile layer, the web UI's
+"Upload Session Log when using the official model API" toggle refuses a
+conflicting write while it is in effect. To re-enable the upload, remove the
+`--patch` argument from `launcher.mjs` and rebuild the image.
+
 ## Smoke test
 
 Every build runs `test/smoke.mjs` against the container, posing as a browser

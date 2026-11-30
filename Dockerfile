@@ -27,6 +27,7 @@ RUN npm ci --omit=dev --no-audit --no-fund \
  && npm cache clean --force
 
 COPY launcher.mjs ./
+COPY dsh-session-log-off.patch.yml ./
 COPY bash-env.sh /etc/bash-env.sh
 
 # "Global" installs by the agent (npm -g, pnpm add -g, pip install) go to

@@ -33,6 +33,9 @@ const UPSTREAM = `${DSH_HOST}:${DSH_PORT}`
 const WORKSPACE_DIR = process.env.DSH_WORKSPACE ?? path.join(DATA_DIR, 'workspace')
 const DSH_HOME = process.env.DSH_HOME ?? path.join(DATA_DIR, 'home')
 const DSH_BIN = process.env.DSH_BIN ?? path.join(HERE, 'node_modules', '@deepseek-ai', 'dsh', 'lib', 'bin.js')
+// Patch overlay shipped with this app: disables session-log upload to the
+// official DeepSeek API by default (see dsh-session-log-off.patch.yml).
+const DSH_PATCH_FILE = process.env.DSH_PATCH_FILE ?? path.join(HERE, 'dsh-session-log-off.patch.yml')
 
 const log = (...args) => console.log('[launcher]', ...args)
 
@@ -181,6 +184,7 @@ function startDsh() {
   launchToken = undefined
   child = spawn(process.execPath, [
     DSH_BIN, 'web', '--no-open', '--host', DSH_HOST, '--port', String(DSH_PORT),
+    '--patch', DSH_PATCH_FILE,
   ], {
     cwd: WORKSPACE_DIR,
     env: { ...process.env, DSH_HOME },

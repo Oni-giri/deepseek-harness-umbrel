@@ -1,0 +1,18 @@
+# dsh patch overlay shipped with this Umbrel app and passed to `dsh web` via
+# `--patch` (see launcher.mjs). It disables session-log upload by default.
+#
+# The @deepseek-ai/dsh-session-log-deepseek plugin (enabled by default in the
+# official profile) uploads the full canonical session log alongside every
+# request to the official DeepSeek API, including tool outputs and the contents
+# of files read by tools — anything a session ever saw can leave the machine.
+# Agents routinely read .env files, tokens, and private keys, so this app ships
+# with the upload switched off.
+#
+# This overlay has higher priority than the profile layer, so the web UI's
+# "Upload Session Log when using the official model API" toggle will refuse a
+# conflicting write while it is in effect. To re-enable the upload, remove
+# `--patch dsh-session-log-off.patch.yml` from launcher.mjs and rebuild.
+- id: session-log-deepseek
+  name: '@deepseek-ai/dsh-session-log-deepseek'
+  config:
+    enabled: false
