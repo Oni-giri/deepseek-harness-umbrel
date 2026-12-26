@@ -2,7 +2,7 @@
   "name": "umbrel-deepseek-harness",
   "private": true,
   "dependencies": {
-    "@deepseek-ai/dsh": "0.3.0-rc.4"
+    "@deepseek-ai/dsh": "0.3.0-rc.5"
   },
   "allowScripts": {
     "@deepseek-ai/dsh-subprocess-local": true,
